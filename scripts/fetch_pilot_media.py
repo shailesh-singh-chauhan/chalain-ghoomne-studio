@@ -20,7 +20,7 @@ def request_bytes(url, accept="*/*"):
     req = Request(url, headers={"User-Agent": UA, "Accept": accept})
     with urlopen(req, timeout=40) as response:
         final = urlparse(response.geturl())
-        if final.scheme != "https" or final.hostname not in {ALLOWED_HOST, API_HOST}:
+        if final.scheme != "https" or not (final.hostname == ALLOWED_HOST or final.hostname == API_HOST or (final.hostname and final.hostname.endswith(".wikimedia.org"))):
             fail("Request redirected to an unapproved host: " + response.geturl())
         data = response.read(MAX_BYTES + 1)
         if len(data) > MAX_BYTES:
@@ -49,8 +49,8 @@ def resolve_thumbnail(original):
             if not thumb:
                 fail("Commons API returned no downloadable URL for File:" + filename)
             p = urlparse(thumb)
-            if p.scheme != "https" or p.hostname != ALLOWED_HOST:
-                fail("Commons API returned an unapproved image host")
+            if p.scheme != "https" or not (p.hostname == ALLOWED_HOST or (p.hostname and p.hostname.endswith(".wikimedia.org"))):
+                fail("Commons API returned an unapproved image host: " + str(p.hostname))
             return thumb
         except HTTPError as exc:
             last_error = exc
