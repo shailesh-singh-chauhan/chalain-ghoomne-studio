@@ -17,3 +17,28 @@ Ajmer Sharif exterior, Adhai Din Ka Jhonpra exterior, Brahma Temple exterior, Pu
 
 ## Status
 Media fetch succeeded: 4/4 downloaded, 0 errors. Visual review: 2 accepted, 1 restricted, 1 rejected for this pilot. Not enough varied footage for a complete Reel. Rendering and QA remain pending.
+
+
+## Expanded review — 30 December 2026
+
+Second media-fetch run: GitHub Actions run 52715675625; artifact 18226810179. All eight image files were downloaded and passed file-signature checks; zero download errors.
+
+| Asset | Subject | Review | Decision |
+|---|---|---|---|
+| A5 | Adhai Din Ka Jhonpra | Wide exterior panorama of the monument and courtyard. Panoramic distortion is visible. | Accepted as a landmark establishing shot; use a gentle crop/pan. |
+| A6 | Brahma Temple Pushkar | Clear vertical exterior view of the temple. | Accepted for the Pushkar landmark scene. |
+| A7 | Pushkar street market | Street-market atmosphere; people are at a distance. Photograph dates to 2007. | Accepted with age caveat; illustrative atmosphere only, not current shopfronts, vendors or prices. |
+| A8 | Ajmer Sharif illuminated dome and approach | Night-time dome with a dense foreground of pilgrims. | Restricted/excluded from generic b-roll; avoid zooming into visitors. |
+
+## Current visual decisions
+
+- Accepted: A2, A4, A5, A6.
+- Accepted with age caveat: A7.
+- Restricted/excluded: A1 (bathing at ghats), A8 (dense pilgrim foreground).
+- Rejected for this pilot: A3 (close interior view of worshippers).
+
+The new download proves the files were retrieved and signature-checked; it does not independently prove every license condition or authorize every editorial use. Preserve creator attribution, source page and license URL for every selected asset. CC BY-SA assets retain their share-alike obligations.
+
+## Production readiness
+
+The image library now has five visually usable candidates, but it is not yet a complete video package. Local transport footage, a voice track and suitable music remain unsourced. No video has been rendered, no final QA has passed, and no content has been approved or published.
