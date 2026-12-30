@@ -8,6 +8,9 @@ class ResearchEditorialTests(unittest.TestCase):
                 "sources":[{"source_id":"S1","title":"Official page","publisher":"Tourism board",
                             "url":"https://tourism.example.org/ajmer","accessed_on":"2026-12-30"}],
                 "claims":[{"claim_id":"C1","text":"Ajmer is the base for this guide.","source_ids":["S1"]}]}
+    def test_example_template_is_blocked(self):
+        payload=self.payload(); payload["example_only"]=True
+        with self.assertRaises(ResearchValidationError): build_research_pack(payload)
     def test_research_pack_requires_sources(self):
         payload=self.payload(); payload["claims"][0]["source_ids"]=["MISSING"]
         with self.assertRaises(ResearchValidationError): build_research_pack(payload)
