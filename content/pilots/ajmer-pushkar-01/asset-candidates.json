@@ -75,8 +75,9 @@
       "scenes": [
         3
       ],
-      "status": "rights_page_checked_download_pending",
-      "editorial_note": "Use only as a visual landmark reference; do not rely on the Commons description for opening hours or fees."
+      "status": "downloaded_visual_review_accepted",
+      "editorial_note": "Use only as a visual landmark reference; do not rely on the Commons description for opening hours or fees.",
+      "visual_review": "Wide exterior panorama of the monument and courtyard. Suitable as a landmark establishing shot; use a gentle crop/pan to reduce the panoramic distortion."
     },
     {
       "asset_id": "A6",
@@ -89,7 +90,8 @@
       "scenes": [
         4
       ],
-      "status": "rights_page_checked_download_pending"
+      "status": "downloaded_visual_review_accepted",
+      "visual_review": "Clear vertical exterior view of Brahma Temple; suitable for the Pushkar landmark scene."
     },
     {
       "asset_id": "A7",
@@ -102,8 +104,9 @@
       "scenes": [
         4
       ],
-      "status": "rights_page_checked_download_pending",
-      "editorial_note": "Photograph dates to 2007; use only as illustrative market atmosphere, not current shopfront/price information."
+      "status": "downloaded_visual_review_accepted_with_age_caveat",
+      "editorial_note": "Photograph dates to 2007; use only as illustrative market atmosphere, not current shopfront/price information.",
+      "visual_review": "Street-market atmosphere with people at a distance. The image is from 2007; use only as illustrative atmosphere, not current shopfronts, vendors or prices."
     },
     {
       "asset_id": "A8",
@@ -116,8 +119,9 @@
       "scenes": [
         3
       ],
-      "status": "rights_page_checked_download_pending",
-      "ethical_note": "Exterior establishing image with pilgrims in foreground. Use respectfully, avoid zooming into identifiable visitors or portraying worshippers as spectacle."
+      "status": "downloaded_visual_review_restricted",
+      "ethical_note": "Exterior establishing image with pilgrims in foreground. Use respectfully, avoid zooming into identifiable visitors or portraying worshippers as spectacle.",
+      "visual_review": "Night-time dome/approach with a dense foreground of pilgrims. Do not use as generic b-roll or zoom into visitors; exclude from this pilot unless a respectful, contextually justified exterior use is approved."
     }
   ],
   "not_yet_sourced": [
@@ -132,14 +136,14 @@
     "path": ".github/workflows/pilot-media-fetch.yml",
     "mode": "automatic_on_candidate_manifest_change_or_manual",
     "last_attempt": "2026-12-30",
-    "last_attempt_result": "success; 4/4 files downloaded; visual review completed"
+    "last_attempt_result": "success; 8/8 files downloaded; visual review completed"
   },
   "download_result": {
-    "run_id": 52714893611,
-    "artifact_id": 18225796575,
-    "downloaded": "4/4",
+    "run_id": 52715675625,
+    "artifact_id": 18226810179,
+    "downloaded": "8/8",
     "errors": 0,
-    "visual_review": "2 accepted, 1 restricted, 1 rejected for this pilot",
+    "visual_review": "4 accepted (A2, A4, A5, A6), 1 accepted with age caveat (A7), 2 restricted/excluded (A1, A8), 1 rejected for this pilot (A3)",
     "reviewed_on": "2026-12-30"
   },
   "next_media_needed": [
@@ -156,6 +160,6 @@
       "A8"
     ],
     "rights_pages_checked_on": "2026-12-30",
-    "download_trigger": "manifest commit will trigger pilot-media-fetch workflow"
+    "download_trigger": "completed successfully; artifact 18226810179"
   }
 }
