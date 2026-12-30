@@ -1,0 +1,14 @@
+video:
+  width: 1080
+  height: 1920
+  container: mp4
+  video_codec: h264
+  audio_codec: aac
+  fps: 30
+  minimum_distinct_visual_assets: 6
+  text_card_only_allowed: false
+quality:
+  max_automated_attempts: 3
+  require_playback_validation: true
+  require_source_manifest: true
+  require_human_approval: true
