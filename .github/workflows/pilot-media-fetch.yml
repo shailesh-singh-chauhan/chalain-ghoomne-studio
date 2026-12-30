@@ -43,7 +43,7 @@ jobs:
           test -f "content/pilots/$PILOT/asset-candidates.json"
       - name: Download and validate original media
         env:
-          PILOT: ${{ inputs.pilot }}
+          PILOT: ${{ github.event.inputs.pilot || 'ajmer-pushkar-01' }}
         run: |
           python scripts/fetch_pilot_media.py \
             --candidates "content/pilots/$PILOT/asset-candidates.json" \
