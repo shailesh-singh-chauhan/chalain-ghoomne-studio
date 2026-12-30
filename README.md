@@ -12,7 +12,7 @@ A human-approved, modular content production system for travel Reels and Shorts.
 - Never report a render as complete until the output file is validated and playable.
 
 ## Current scope
-Stage 1 foundation, Stage 2 Studio Manager, and Stage 3 research/editorial foundations are implemented. Stage 2 provides durable SQLite records, task assignment, idempotency keys, bounded retries, failure escalation, event history and guarded workflow transitions. Stage 3 validates source-backed research packs and creates structured Hinglish Reel drafts with claim-to-source traceability. It does not yet discover or independently verify facts on the web. AI generation, media sourcing, rendering, publishing and notifications are not enabled.
+Stages 1–3 provide the workflow foundation, durable Studio Manager, source-backed research validation and structured Hinglish editorial drafts. Stage 4 adds Wikimedia Commons candidate discovery, asset download with licensing metadata, offline espeak fallback, FFmpeg vertical rendering and ffprobe validation. Commons results still require human license review; the renderer does not auto-clear media rights. Natural creator-recorded audio is preferred over robotic offline TTS.
 
 ## Quick start
 ```bash
@@ -22,26 +22,22 @@ python run.py add "Weekend escapes near Ajmer"
 python run.py list
 ```
 
-## Task operations
-```bash
-python run.py task <content_id> research topic_research --key <unique-job-key>
-python run.py show <content_id>
-python run.py fail <task_id> "source timed out"
-python run.py retry <task_id>
-python run.py complete <task_id> --output <artifact-reference>
-```
-
 ## Research and editorial
-Start from `templates/research/research_pack.example.json`, remove the `example_only` flag, replace all sample text with real evidence, and ensure every factual claim points to a source ID. Then run:
-
 ```bash
 python run.py research path/to/research-input.json --output content/research/topic.json
 python run.py script content/research/topic.json --output content/drafts/topic-reel.json --seconds 40
 ```
+Every factual claim must map to a source ID. A valid URL is not proof of a claim.
 
-A syntactically valid URL is not proof of a claim. Check source quality and freshness. The editorial agent does not pad thin research with unrelated facts or footage.
+## Media and rendering
+```bash
+python run.py media-search "Ajmer Ana Sagar lake" --type image --limit 10
+python run.py media-download selected-asset.json media/ana-sagar.jpg
+python run.py render path/to/production-manifest.json output/reel.mp4
+```
+Use creator-owned assets or review the source page and license before use. CC BY / CC BY-SA assets require attribution. Render output and credits are written outside Git by default.
 
 ## Workflow
 `IDEA → RESEARCHED → SCRIPTED → PRODUCED → QA_PASSED → AWAITING_APPROVAL → APPROVED → SCHEDULED → PUBLISHED → ANALYSED`
 
-Approval is version-specific. A content revision increments its version and clears prior approval. Scheduling is rejected unless the approved version equals the current version. No command in these stages publishes content.
+Approval is version-specific. A content revision increments its version and clears prior approval. Scheduling is rejected unless the approved version equals the current version. No stage in this repository publishes content automatically.
