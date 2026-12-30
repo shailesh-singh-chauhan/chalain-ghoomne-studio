@@ -75,6 +75,6 @@
     "path": ".github/workflows/pilot-media-fetch.yml",
     "mode": "automatic_on_candidate_manifest_change_or_manual",
     "last_attempt": "2026-12-30",
-    "last_attempt_result": "input_default_bug_fixed; rerun pending"
+    "last_attempt_result": "workflow input fallback corrected; retry pending"
   }
 }
