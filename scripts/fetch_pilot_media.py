@@ -1,75 +1,92 @@
 #!/usr/bin/env python3
-"""Fetch Wikimedia Commons thumbnail renditions and emit an auditable manifest."""
+"""Fetch Wikimedia Commons thumbnail renditions via the Commons API."""
 from __future__ import annotations
 import argparse, hashlib, json, re, sys, time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlparse
+from urllib.parse import urlparse, unquote, urlencode
 from urllib.request import Request, urlopen
 
 ALLOWED_HOST = "upload.wikimedia.org"
+API_HOST = "commons.wikimedia.org"
 MAX_BYTES = 20 * 1024 * 1024
 ALLOWED_TYPES = {"image/jpeg": (".jpg", b"\xff\xd8\xff"), "image/png": (".png", b"\x89PNG\r\n\x1a\n"), "image/webp": (".webp", b"RIFF")}
-UA = "CHALAIN-GHOOMNE media workflow/1.0 (licensed Commons thumbnails; https://github.com/shailesh-singh-chauhan/chalain-ghoomne-studio)"
+UA = "CHALAIN-GHOOMNE media workflow/1.0 (https://github.com/shailesh-singh-chauhan/chalain-ghoomne-studio)"
 
 def fail(message):
     raise RuntimeError(message)
 
-def thumbnail_url(url):
-    parsed = urlparse(url)
-    if parsed.scheme != "https" or parsed.hostname != ALLOWED_HOST:
-        fail("Blocked non-allow-listed URL: " + url)
-    marker = "/wikipedia/commons/"
-    if marker not in parsed.path:
-        fail("Not a Wikimedia Commons original path: " + url)
-    prefix, tail = parsed.path.split(marker, 1)
-    filename = tail.rsplit("/", 1)[-1]
-    if not filename:
-        fail("Missing filename in Commons URL: " + url)
-    return "https://" + ALLOWED_HOST + prefix + marker + "thumb/" + tail + "/1024px-" + filename
+def request_bytes(url, accept="*/*"):
+    req = Request(url, headers={"User-Agent": UA, "Accept": accept})
+    with urlopen(req, timeout=40) as response:
+        final = urlparse(response.geturl())
+        if final.scheme != "https" or final.hostname not in {ALLOWED_HOST, API_HOST}:
+            fail("Request redirected to an unapproved host: " + response.geturl())
+        data = response.read(MAX_BYTES + 1)
+        if len(data) > MAX_BYTES:
+            fail("Response exceeded size limit")
+        return data, response.headers
 
-def download(url):
-    url = thumbnail_url(url)
-    parsed = urlparse(url)
-    if parsed.scheme != "https" or parsed.hostname != ALLOWED_HOST or parsed.username or parsed.password:
-        fail("Blocked non-allow-listed URL: " + url)
+def resolve_thumbnail(original):
+    parsed = urlparse(original)
+    if parsed.scheme != "https" or parsed.hostname != ALLOWED_HOST:
+        fail("Blocked non-allow-listed original URL: " + original)
+    filename = unquote(parsed.path.rsplit("/", 1)[-1])
+    if not filename:
+        fail("Missing filename in original URL")
+    params = urlencode({"action":"query","titles":"File:"+filename,"prop":"imageinfo","iiprop":"url","iiurlwidth":"800","format":"json","formatversion":"2"})
+    api_url = "https://" + API_HOST + "/w/api.php?" + params
     last_error = None
     for attempt in range(3):
         try:
-            req = Request(url, headers={"User-Agent": UA, "Accept": "image/jpeg,image/png,image/webp"})
-            with urlopen(req, timeout=35) as response:
-                final = urlparse(response.geturl())
-                if final.scheme != "https" or final.hostname != ALLOWED_HOST:
-                    fail("Redirect left allow-listed host: " + response.geturl())
-                mime = response.headers.get_content_type().lower()
-                if mime not in ALLOWED_TYPES:
-                    fail("Unsupported content type " + mime + " for " + url)
-                data = response.read(MAX_BYTES + 1)
-                if len(data) > MAX_BYTES:
-                    fail("File exceeds size limit: " + url)
-                ext, magic = ALLOWED_TYPES[mime]
-                if not data.startswith(magic):
-                    fail("File signature does not match " + mime + ": " + url)
-                if mime == "image/webp" and (len(data) < 12 or data[8:12] != b"WEBP"):
-                    fail("Invalid WebP signature: " + url)
-                return data, mime
+            data, headers = request_bytes(api_url, "application/json")
+            payload = json.loads(data.decode("utf-8"))
+            pages = payload.get("query", {}).get("pages", [])
+            if not pages or "imageinfo" not in pages[0]:
+                fail("Commons API returned no imageinfo for File:" + filename)
+            info = pages[0]["imageinfo"][0]
+            thumb = info.get("thumburl") or info.get("url")
+            if not thumb:
+                fail("Commons API returned no downloadable URL for File:" + filename)
+            p = urlparse(thumb)
+            if p.scheme != "https" or p.hostname != ALLOWED_HOST:
+                fail("Commons API returned an unapproved image host")
+            return thumb
         except HTTPError as exc:
             last_error = exc
-            if exc.code == 429 and attempt < 2:
-                retry_after = exc.headers.get("Retry-After")
-                try:
-                    wait = min(120, max(30, int(retry_after))) if retry_after else 60 * (attempt + 1)
-                except ValueError:
-                    wait = 60 * (attempt + 1)
-                print("Wikimedia rate limit; respecting backoff for " + str(wait) + "s", file=sys.stderr)
-                time.sleep(wait)
-            elif attempt < 2:
-                time.sleep(5 * (attempt + 1))
+            if attempt < 2:
+                time.sleep(30 * (attempt + 1))
         except (URLError, TimeoutError, OSError) as exc:
             last_error = exc
             if attempt < 2:
-                time.sleep(5 * (attempt + 1))
-    fail("Download failed after 3 attempts: " + str(last_error))
+                time.sleep(10 * (attempt + 1))
+    fail("Commons API lookup failed: " + str(last_error))
+
+def download(url):
+    last_error = None
+    for attempt in range(3):
+        try:
+            data, headers = request_bytes(url, "image/jpeg,image/png,image/webp")
+            mime = headers.get_content_type().lower()
+            if mime not in ALLOWED_TYPES:
+                fail("Unsupported content type " + mime)
+            ext, magic = ALLOWED_TYPES[mime]
+            if not data.startswith(magic):
+                fail("File signature does not match " + mime)
+            if mime == "image/webp" and (len(data) < 12 or data[8:12] != b"WEBP"):
+                fail("Invalid WebP signature")
+            return data, mime
+        except HTTPError as exc:
+            last_error = exc
+            if attempt < 2:
+                wait = 60 * (attempt + 1) if exc.code == 429 else 10 * (attempt + 1)
+                print("Wikimedia HTTP " + str(exc.code) + "; waiting " + str(wait) + "s", file=sys.stderr)
+                time.sleep(wait)
+        except (URLError, TimeoutError, OSError) as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(10 * (attempt + 1))
+    fail("Image download failed: " + str(last_error))
 
 def main():
     ap = argparse.ArgumentParser()
@@ -84,7 +101,7 @@ def main():
         fail("Candidate file must contain a non-empty assets array")
     manifest = {"pilot": records.get("pilot", source.parent.name),
                 "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "policy": "Wikimedia 1024px thumbnail renditions; source originals remain unchanged and provenance retained.",
+                "policy": "Commons API-selected 800px thumbnail renditions; provenance and original licensing retained.",
                 "assets": [], "errors": []}
     seen = set()
     for item in assets:
@@ -94,8 +111,9 @@ def main():
                 fail("Duplicate asset_id: " + aid)
             seen.add(aid)
             original = str(item.get("original_url", ""))
-            rendition = thumbnail_url(original)
-            data, mime = download(original)
+            rendition = resolve_thumbnail(original)
+            time.sleep(4)
+            data, mime = download(rendition)
             ext = ALLOWED_TYPES[mime][0]
             filename = re.sub(r"[^A-Za-z0-9_-]", "_", aid) + ext
             (out / filename).write_bytes(data)
