@@ -1,0 +1,73 @@
+{
+  "pilot": "ajmer-pushkar-01",
+  "asset_policy": "Wikimedia Commons candidate records; license pages checked 2026-12-30. Download and inspect bytes before use. Rights page verification is not the same as production approval.",
+  "assets": [
+    {
+      "asset_id": "A1",
+      "subject": "Pushkar Lake and ghats",
+      "creator": "Donvikro",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Puskar_Lake.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Puskar_Lake.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "scenes": [
+        1,
+        4,
+        7
+      ],
+      "status": "rights_page_checked_download_pending"
+    },
+    {
+      "asset_id": "A2",
+      "subject": "Ana Sagar Lake wide view",
+      "creator": "Jakub Hałun",
+      "file_page": "https://commons.wikimedia.org/wiki/File:20191216_Ana_Sagar_Lake_Ajmer_1123_8852_DxO.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/20191216_Ana_Sagar_Lake_Ajmer_1123_8852_DxO.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "scenes": [
+        1,
+        3
+      ],
+      "status": "rights_page_checked_download_pending"
+    },
+    {
+      "asset_id": "A3",
+      "subject": "Ajmer Sharif Dargah lattice/window and visitors",
+      "creator": "Kritika17",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Ajmer_dargah_sharif.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Ajmer_dargah_sharif.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "scenes": [
+        3
+      ],
+      "status": "rights_page_checked_download_pending",
+      "ethical_note": "Contains worshippers; use only respectfully and in compliance with site photography rules."
+    },
+    {
+      "asset_id": "A4",
+      "subject": "Pushkar Lake waterfront",
+      "creator": "V.K wikimats",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Pushkar_Ajmer.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Pushkar_Ajmer.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "scenes": [
+        1,
+        4,
+        7
+      ],
+      "status": "rights_page_checked_download_pending"
+    }
+  ],
+  "not_yet_sourced": [
+    "Adhai Din Ka Jhonpra",
+    "Brahma Temple",
+    "Pushkar bazaar",
+    "local transport",
+    "voice track",
+    "music"
+  ],
+  "download_blocker": "Current working runtime cannot resolve external hosts; image binaries could not be fetched. Original URLs and rights records are retained for a network-enabled runner."
+}
