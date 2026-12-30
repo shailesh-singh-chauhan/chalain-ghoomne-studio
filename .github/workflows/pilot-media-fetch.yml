@@ -1,6 +1,11 @@
 name: Pilot media fetch
 
 on:
+  push:
+    paths:
+      - 'content/pilots/**/asset-candidates.json'
+      - 'scripts/fetch_pilot_media.py'
+      - '.github/workflows/pilot-media-fetch.yml'
   workflow_dispatch:
     inputs:
       pilot:
