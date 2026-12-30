@@ -15,7 +15,8 @@
         4,
         7
       ],
-      "status": "rights_page_checked_download_pending"
+      "status": "downloaded_visual_review_restricted",
+      "visual_review": "Shows people bathing at the ghats; exclude from this pilot rather than using devotional/bathing activity as generic scenic footage."
     },
     {
       "asset_id": "A2",
@@ -29,7 +30,8 @@
         1,
         3
       ],
-      "status": "rights_page_checked_download_pending"
+      "status": "downloaded_visual_review_accepted",
+      "visual_review": "Wide, calm Ana Sagar view; no prominent identifiable people. Suitable as a lake establishing shot."
     },
     {
       "asset_id": "A3",
@@ -42,8 +44,9 @@
       "scenes": [
         3
       ],
-      "status": "rights_page_checked_download_pending",
-      "ethical_note": "Contains worshippers; use only respectfully and in compliance with site photography rules."
+      "status": "downloaded_visual_review_rejected_for_pilot",
+      "ethical_note": "Contains worshippers; use only respectfully and in compliance with site photography rules.",
+      "visual_review": "Interior lattice/window with visitors/worshippers close to the frame. Exclude; source a respectful exterior establishing shot instead."
     },
     {
       "asset_id": "A4",
@@ -58,7 +61,8 @@
         4,
         7
       ],
-      "status": "rights_page_checked_download_pending"
+      "status": "downloaded_visual_review_accepted",
+      "visual_review": "Wide Pushkar waterfront and ghats; suitable as a destination establishing shot."
     }
   ],
   "not_yet_sourced": [
@@ -69,12 +73,27 @@
     "voice track",
     "music"
   ],
-  "download_blocker": "Current working runtime cannot resolve external hosts; image binaries could not be fetched. Original URLs and rights records are retained for a network-enabled runner.",
+  "download_blocker": null,
   "workflow": {
     "name": "Pilot media fetch",
     "path": ".github/workflows/pilot-media-fetch.yml",
     "mode": "automatic_on_candidate_manifest_change_or_manual",
     "last_attempt": "2026-12-30",
-    "last_attempt_result": "workflow input fallback corrected; retry pending"
-  }
+    "last_attempt_result": "success; 4/4 files downloaded; visual review completed"
+  },
+  "download_result": {
+    "run_id": 52714893611,
+    "artifact_id": 18225796575,
+    "downloaded": "4/4",
+    "errors": 0,
+    "visual_review": "2 accepted, 1 restricted, 1 rejected for this pilot",
+    "reviewed_on": "2026-12-30"
+  },
+  "next_media_needed": [
+    "Ajmer Sharif respectful exterior establishing shot",
+    "Adhai Din Ka Jhonpra exterior",
+    "Brahma Temple exterior",
+    "Pushkar bazaar wide scene",
+    "local transport scene"
+  ]
 }
