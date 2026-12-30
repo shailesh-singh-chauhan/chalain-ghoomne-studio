@@ -12,7 +12,7 @@ A human-approved, modular content production system for travel Reels and Shorts.
 - Never report a render as complete until the output file is validated and playable.
 
 ## Current scope
-Stages 1–3 provide the workflow foundation, durable Studio Manager, source-backed research validation and structured Hinglish editorial drafts. Stage 4 adds Wikimedia Commons candidate discovery, asset download with licensing metadata, offline espeak fallback, FFmpeg vertical rendering and ffprobe validation. Commons results still require human license review; the renderer does not auto-clear media rights. Natural creator-recorded audio is preferred over robotic offline TTS.
+Stages 1–3 provide the workflow foundation, durable Studio Manager, source-backed research validation and structured Hinglish editorial drafts. Stage 4 adds Wikimedia Commons candidate discovery, asset download with licensing metadata, offline espeak fallback, FFmpeg vertical rendering and ffprobe validation. Stage 5 adds independent editorial traceability and technical render QA. Commons results still require human license review; the renderer does not auto-clear media rights. Natural creator-recorded audio is preferred over robotic offline TTS.
 
 ## Quick start
 ```bash
@@ -29,11 +29,12 @@ python run.py script content/research/topic.json --output content/drafts/topic-r
 ```
 Every factual claim must map to a source ID. A valid URL is not proof of a claim.
 
-## Media and rendering
+## Media, render and QA
 ```bash
 python run.py media-search "Ajmer Ana Sagar lake" --type image --limit 10
 python run.py media-download selected-asset.json media/ana-sagar.jpg
-python run.py render path/to/production-manifest.json output/reel.mp4
+python run.py render path/to/production-manifest.json output/reel.mp4 --report output/reel.render.json
+python run.py qa content/research/topic.json content/drafts/topic.json output/reel.render.json
 ```
 Use creator-owned assets or review the source page and license before use. CC BY / CC BY-SA assets require attribution. Render output and credits are written outside Git by default.
 
