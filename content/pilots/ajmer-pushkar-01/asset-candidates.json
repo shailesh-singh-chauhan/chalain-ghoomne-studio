@@ -1,6 +1,6 @@
 {
   "pilot": "ajmer-pushkar-01",
-  "asset_policy": "Wikimedia Commons candidate records; license pages checked 2026-12-30. Download and inspect bytes before use. Rights page verification is not the same as production approval.",
+  "asset_policy": "Wikimedia Commons candidate records; license pages checked 2026-12-30. Download and inspect bytes before use. Rights page verification is not the same as production approval. A network-enabled GitHub Actions fetch workflow is now available; successful downloads still require visual and rights review.",
   "assets": [
     {
       "asset_id": "A1",
