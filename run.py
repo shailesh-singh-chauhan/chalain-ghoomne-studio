@@ -1,6 +1,10 @@
 """Command-line entry point for the CHALAIN GHOOMNE studio manager."""
+from __future__ import annotations
 import argparse
 import json
+from pathlib import Path
+from agents.editorial import create_reel_draft
+from agents.research import build_research_pack
 from engine.manager import StudioManager
 from engine.store import StudioStore
 
@@ -17,25 +21,43 @@ def build_parser() -> argparse.ArgumentParser:
     done = commands.add_parser("complete", help="Mark a task successful"); done.add_argument("task_id"); done.add_argument("--output")
     failed = commands.add_parser("fail", help="Record task failure and apply retry policy"); failed.add_argument("task_id"); failed.add_argument("error")
     retry = commands.add_parser("retry", help="Requeue a retryable task"); retry.add_argument("task_id")
+    research = commands.add_parser("research", help="Validate a source-backed research JSON file")
+    research.add_argument("input"); research.add_argument("--output")
+    script = commands.add_parser("script", help="Create a grounded Hinglish Reel draft from a research pack")
+    script.add_argument("input"); script.add_argument("--output"); script.add_argument("--seconds", type=int, default=40)
     move = commands.add_parser("transition", help="Move content through guarded workflow")
     move.add_argument("content_id"); move.add_argument("target"); move.add_argument("--approved-version", type=int)
     return parser
 
 def main() -> None:
     args = build_parser().parse_args()
-    store, manager = StudioStore(args.db), None
-    manager = StudioManager(store)
-    if args.command in (None, "status"): result = manager.status()
-    elif args.command == "add": result = store.add_content(args.title)
-    elif args.command == "list": result = store.list_content(args.status)
-    elif args.command == "show":
-        result = {"content": store.get_content(args.content_id), "tasks": store.list_tasks(args.content_id), "events": store.events(args.content_id)}
-    elif args.command == "task": result = manager.assign(args.content_id, args.agent, args.task_type, idempotency_key=args.key)
-    elif args.command == "complete": result = manager.complete(args.task_id, args.output)
-    elif args.command == "fail": result = manager.fail(args.task_id, args.error)
-    elif args.command == "retry": result = manager.retry(args.task_id)
-    elif args.command == "transition": result = store.transition_content(args.content_id, args.target, approved_version=args.approved_version)
-    else: raise SystemExit("Unknown command")
+    if args.command == "research":
+        payload = json.loads(Path(args.input).read_text(encoding="utf-8"))
+        result = build_research_pack(payload)
+        if args.output:
+            Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.output).write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+    elif args.command == "script":
+        payload = json.loads(Path(args.input).read_text(encoding="utf-8"))
+        result = create_reel_draft(payload, target_seconds=args.seconds)
+        if args.output:
+            Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.output).write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+    else:
+        store, manager = StudioStore(args.db), None
+        manager = StudioManager(store)
+        if args.command in (None, "status"): result = manager.status()
+        elif args.command == "add": result = store.add_content(args.title)
+        elif args.command == "list": result = store.list_content(args.status)
+        elif args.command == "show":
+            result = {"content": store.get_content(args.content_id), "tasks": store.list_tasks(args.content_id), "events": store.events(args.content_id)}
+        elif args.command == "task": result = manager.assign(args.content_id, args.agent, args.task_type, idempotency_key=args.key)
+        elif args.command == "complete": result = manager.complete(args.task_id, args.output)
+        elif args.command == "fail": result = manager.fail(args.task_id, args.error)
+        elif args.command == "retry": result = manager.retry(args.task_id)
+        elif args.command == "transition": result = store.transition_content(args.content_id, args.target, approved_version=args.approved_version)
+        else: raise SystemExit("Unknown command")
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    main()
