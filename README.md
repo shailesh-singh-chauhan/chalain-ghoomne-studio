@@ -50,3 +50,9 @@ The schedule export is a manual handoff for Instagram Reels and YouTube Shorts. 
 `IDEA → RESEARCHED → SCRIPTED → PRODUCED → QA_PASSED → AWAITING_APPROVAL → APPROVED → SCHEDULED → PUBLISHED → ANALYSED`
 
 Approval is version-specific. A content revision increments its version and clears prior approval. No stage in this repository publishes content automatically.
+
+## End-to-end pipeline (Stage 7)
+```bash
+python run.py pipeline path/to/research-input.json --output-dir output --seconds 40
+```
+This creates a content record, validates and saves the research pack, writes the Hinglish draft, and records task/event history. Without `--manifest`, it deliberately stops at `SCRIPTED` and reports that reviewed media/audio inputs are still required. To continue through rendering and QA, pass `--manifest path/to/production-manifest.json`. The manifest must contain one real, existing, rights-documented asset per editorial scene; mismatched scene counts are rejected. A successful run creates a founder approval packet but never approves or publishes content.
