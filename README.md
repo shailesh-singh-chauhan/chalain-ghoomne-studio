@@ -12,7 +12,7 @@ A human-approved, modular content production system for travel Reels and Shorts.
 - Never report a render as complete until the output file is validated and playable.
 
 ## Current scope
-Stages 1–3 provide the workflow foundation, durable Studio Manager, source-backed research validation and structured Hinglish editorial drafts. Stage 4 adds Wikimedia Commons candidate discovery, asset download with licensing metadata, offline espeak fallback, FFmpeg vertical rendering and ffprobe validation. Stage 5 adds independent editorial traceability and technical render QA. Commons results still require human license review; the renderer does not auto-clear media rights. Natural creator-recorded audio is preferred over robotic offline TTS.
+Stages 1–3 provide the workflow foundation, durable Studio Manager, source-backed research validation and structured Hinglish editorial drafts. Stage 4 adds Wikimedia Commons candidate discovery, asset download with licensing metadata, offline espeak fallback, FFmpeg vertical rendering and ffprobe validation. Stage 5 adds independent editorial traceability and technical render QA. Stage 6 adds version-locked founder approval packets and manual scheduling exports. Commons results still require human license review; the renderer does not auto-clear media rights. Natural creator-recorded audio is preferred over robotic offline TTS.
 
 ## Quick start
 ```bash
@@ -36,9 +36,17 @@ python run.py media-download selected-asset.json media/ana-sagar.jpg
 python run.py render path/to/production-manifest.json output/reel.mp4 --report output/reel.render.json
 python run.py qa content/research/topic.json content/drafts/topic.json output/reel.render.json
 ```
-Use creator-owned assets or review the source page and license before use. CC BY / CC BY-SA assets require attribution. Render output and credits are written outside Git by default.
+
+## Founder approval and scheduling
+```bash
+python run.py approval-packet <content_id> research.json draft.json render-report.json qa-report.json output/approval.json
+python run.py approve <content_id> --version 1
+python run.py schedule-export <content_id> draft.json render-report.json output/schedule-package.json
+python run.py mark-scheduled <content_id>
+```
+The schedule export is a manual handoff for Instagram Reels and YouTube Shorts. It never publishes or schedules content automatically.
 
 ## Workflow
 `IDEA → RESEARCHED → SCRIPTED → PRODUCED → QA_PASSED → AWAITING_APPROVAL → APPROVED → SCHEDULED → PUBLISHED → ANALYSED`
 
-Approval is version-specific. A content revision increments its version and clears prior approval. Scheduling is rejected unless the approved version equals the current version. No stage in this repository publishes content automatically.
+Approval is version-specific. A content revision increments its version and clears prior approval. No stage in this repository publishes content automatically.
