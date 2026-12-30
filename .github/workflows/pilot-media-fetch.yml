@@ -1,0 +1,52 @@
+name: Pilot media fetch
+
+on:
+  workflow_dispatch:
+    inputs:
+      pilot:
+        description: Pilot folder under content/pilots
+        required: true
+        default: ajmer-pushkar-01
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: pilot-media-${{ github.event.inputs.pilot }}
+  cancel-in-progress: false
+
+jobs:
+  fetch-media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate pilot input
+        env:
+          PILOT: ${{ inputs.pilot }}
+        run: |
+          case "$PILOT" in
+            ""|.*|*..*|*/*|*\\*) echo "Invalid pilot folder name"; exit 1 ;;
+          esac
+          test -f "content/pilots/$PILOT/asset-candidates.json"
+      - name: Download and validate original media
+        env:
+          PILOT: ${{ inputs.pilot }}
+        run: |
+          python scripts/fetch_pilot_media.py \
+            --candidates "content/pilots/$PILOT/asset-candidates.json" \
+            --out "media-output/$PILOT"
+      - name: Upload media and rights manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.pilot }}-licensed-media-candidates
+          path: media-output/${{ inputs.pilot }}/
+          if-no-files-found: error
+          retention-days: 14
