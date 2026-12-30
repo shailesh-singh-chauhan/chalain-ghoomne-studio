@@ -63,15 +63,68 @@
       ],
       "status": "downloaded_visual_review_accepted",
       "visual_review": "Wide Pushkar waterfront and ghats; suitable as a destination establishing shot."
+    },
+    {
+      "asset_id": "A5",
+      "subject": "Adhai Din Ka Jhonpra wide exterior panorama",
+      "creator": "SidhantGautam",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Dhai_Din_Ka_Jhonpra.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Dhai_Din_Ka_Jhonpra.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "scenes": [
+        3
+      ],
+      "status": "rights_page_checked_download_pending",
+      "editorial_note": "Use only as a visual landmark reference; do not rely on the Commons description for opening hours or fees."
+    },
+    {
+      "asset_id": "A6",
+      "subject": "Brahma Temple Pushkar exterior",
+      "creator": "Rashmi.parab",
+      "file_page": "https://commons.wikimedia.org/wiki/File:The_Brahma_Temple_at_Pushkar,_Rajasthan.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/The_Brahma_Temple_at_Pushkar%2C_Rajasthan.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "scenes": [
+        4
+      ],
+      "status": "rights_page_checked_download_pending"
+    },
+    {
+      "asset_id": "A7",
+      "subject": "Pushkar street market",
+      "creator": "Vyacheslav Argenberg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Pushkar,_India,_Street_Market.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Pushkar%2C_India%2C_Street_Market.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "scenes": [
+        4
+      ],
+      "status": "rights_page_checked_download_pending",
+      "editorial_note": "Photograph dates to 2007; use only as illustrative market atmosphere, not current shopfront/price information."
+    },
+    {
+      "asset_id": "A8",
+      "subject": "Ajmer Sharif Dargah illuminated exterior dome and approach",
+      "creator": "Zuck28",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Gumbad_E_Ajmer_Sharif.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Gumbad_E_Ajmer_Sharif.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "scenes": [
+        3
+      ],
+      "status": "rights_page_checked_download_pending",
+      "ethical_note": "Exterior establishing image with pilgrims in foreground. Use respectfully, avoid zooming into identifiable visitors or portraying worshippers as spectacle."
     }
   ],
   "not_yet_sourced": [
-    "Adhai Din Ka Jhonpra",
-    "Brahma Temple",
-    "Pushkar bazaar",
-    "local transport",
+    "local transport footage",
     "voice track",
-    "music"
+    "music",
+    "additional diverse Pushkar and Ajmer b-roll"
   ],
   "download_blocker": null,
   "workflow": {
@@ -90,10 +143,19 @@
     "reviewed_on": "2026-12-30"
   },
   "next_media_needed": [
-    "Ajmer Sharif respectful exterior establishing shot",
-    "Adhai Din Ka Jhonpra exterior",
-    "Brahma Temple exterior",
-    "Pushkar bazaar wide scene",
-    "local transport scene"
-  ]
+    "local transport scene",
+    "voice track",
+    "music",
+    "additional original or openly licensed moving footage"
+  ],
+  "media_candidate_update": {
+    "added": [
+      "A5",
+      "A6",
+      "A7",
+      "A8"
+    ],
+    "rights_pages_checked_on": "2026-12-30",
+    "download_trigger": "manifest commit will trigger pilot-media-fetch workflow"
+  }
 }
