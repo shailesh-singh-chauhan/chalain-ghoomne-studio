@@ -17,6 +17,6 @@ class ProductionTests(unittest.TestCase):
             root=Path(tmp); image=root/"frame.jpg"; subprocess=__import__("subprocess")
             subprocess.run(["ffmpeg","-y","-f","lavfi","-i","color=c=blue:s=1080x1920:d=1","-frames:v","1",str(image)],check=True,capture_output=True)
             manifest={"title":"Render test","scenes":[{"asset_path":str(image),"rights_basis":"creator_owned","duration_seconds":1,"voiceover":"Namaste, yeh ek test hai.","on_screen_text":"Test frame"}]}
-            report=render_reel(manifest,root/"render-test.mp4")
+            report=render_reel(manifest,root/"render-test.mp4",tts_provider="espeak")
             self.assertEqual(report["width"],1080); self.assertEqual(report["height"],1920); self.assertTrue(report["playable_probe_passed"])
 if __name__=="__main__": unittest.main()
