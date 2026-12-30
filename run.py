@@ -77,7 +77,7 @@ def main()->None:
         elif args.command=="fail": result=manager.fail(args.task_id,args.error)
         elif args.command=="retry": result=manager.retry(args.task_id)
         elif args.command=="pipeline": result=run_pipeline(store,json.loads(Path(args.research_input).read_text(encoding="utf-8")),production_manifest_path=args.manifest,output_dir=args.output_dir,target_seconds=args.seconds,tts_voice=args.tts_voice)
-    elif args.command=="transition": result=store.transition_content(args.content_id,args.target,approved_version=args.approved_version)
+        elif args.command=="transition": result=store.transition_content(args.content_id,args.target,approved_version=args.approved_version)
         else: raise SystemExit("Unknown command")
     print(json.dumps(result,indent=2,ensure_ascii=False))
 if __name__=="__main__": main()
