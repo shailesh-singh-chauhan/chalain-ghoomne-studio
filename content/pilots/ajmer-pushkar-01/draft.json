@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "content_topic": "Ajmer and Pushkar: a practical short Rajasthan escape",
+  "destination": "Ajmer–Pushkar, Rajasthan",
+  "editorial_angle": "Two nearby towns, very different moods: heritage, faith, lakeside time and a relaxed Pushkar stop.",
+  "language": "natural Hindi + familiar English travel terms",
+  "format": "reel_9x16",
+  "target_seconds": 35,
+  "estimated_seconds": 37,
+  "hook": "Weekend mein Rajasthan ka culture, history aur lakeside vibe chahiye? Ajmer–Pushkar ko ek saath explore karo.",
+  "scenes": [
+    {
+      "scene": 1,
+      "seconds": 4,
+      "purpose": "hook",
+      "voiceover": "Weekend mein Rajasthan ka culture, history aur lakeside vibe chahiye? Ajmer–Pushkar ko ek saath explore karo.",
+      "on_screen_text": "AJMER × PUSHKAR | Rajasthan",
+      "visual_direction": "Wide Pushkar lake/ghat, then Ana Sagar; slow push-in, no fake drone movement.",
+      "claim_ids": []
+    },
+    {
+      "scene": 2,
+      "seconds": 5,
+      "purpose": "route_context",
+      "voiceover": "Dono towns paas-paas hain — Rajasthan Tourism ke mutabik Pushkar, Ajmer se lagbhag 14 kilometre door hai.",
+      "on_screen_text": "Ajmer ↔ Pushkar | approx. 14 km",
+      "visual_direction": "Clean route-line graphic; label distance approximate.",
+      "claim_ids": [
+        "C1"
+      ],
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "scene": 3,
+      "seconds": 6,
+      "purpose": "ajmer_heritage",
+      "voiceover": "Ajmer mein Dargah Sharif aur Adhai Din Ka Jhonpra ki architecture dekho. Phir Ana Sagar ke paas thoda slow ho jao.",
+      "on_screen_text": "Dargah • Adhai Din Ka Jhonpra • Ana Sagar",
+      "visual_direction": "Three distinct licensed shots. Respect worshippers and site photography rules.",
+      "claim_ids": [
+        "C2"
+      ],
+      "source_ids": [
+        "S1",
+        "S2",
+        "S5"
+      ]
+    },
+    {
+      "scene": 4,
+      "seconds": 6,
+      "purpose": "pushkar_highlights",
+      "voiceover": "Pushkar pahunchkar lake ke ghats, Brahma Temple aur colourful bazaar ko time do. Yahan ka mood Ajmer se kaafi alag feel hota hai.",
+      "on_screen_text": "Pushkar Lake • Brahma Temple • Bazaar",
+      "visual_direction": "Lake/ghats, temple exterior where filming is permitted, and market street details.",
+      "claim_ids": [
+        "C3"
+      ],
+      "source_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "scene": 5,
+      "seconds": 5,
+      "purpose": "best_season",
+      "voiceover": "Weather ke liye October se February ka window consider kar sakte ho — Rajasthan Tourism bhi Ajmer ke liye yehi period suggest karta hai.",
+      "on_screen_text": "Pleasant season: Oct–Feb*",
+      "visual_direction": "Calm outdoor scenery; qualifier: Ajmer recommendation, check forecast.",
+      "claim_ids": [
+        "C4"
+      ],
+      "source_ids": [
+        "S1"
+      ]
+    },
+    {
+      "scene": 6,
+      "seconds": 6,
+      "purpose": "transport",
+      "voiceover": "Ajmer mein local mini-bus aur tempo options hain. Pushkar ke liye bus, taxi ya tuk-tuk check karo — timings pehle confirm kar lena.",
+      "on_screen_text": "Verify local transport timings before you go",
+      "visual_direction": "Real local transport footage only if licensed; otherwise clearly graphic, not documentary footage.",
+      "claim_ids": [
+        "C5"
+      ],
+      "source_ids": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "scene": 7,
+      "seconds": 5,
+      "purpose": "cta",
+      "voiceover": "Ek hi trip mein heritage aur peaceful lake vibes — Ajmer–Pushkar save kar lo. Aise practical guides ke liye follow karo CHALAIN GHOOMNE.",
+      "on_screen_text": "SAVE THIS TRIP | @chalain.ghoomne",
+      "visual_direction": "Licensed wide landscape and restrained brand end frame.",
+      "claim_ids": []
+    }
+  ],
+  "voiceover_full": "Weekend mein Rajasthan ka culture, history aur lakeside vibe chahiye? Ajmer–Pushkar ko ek saath explore karo.\nDono towns paas-paas hain — Rajasthan Tourism ke mutabik Pushkar, Ajmer se lagbhag 14 kilometre door hai.\nAjmer mein Dargah Sharif aur Adhai Din Ka Jhonpra ki architecture dekho. Phir Ana Sagar ke paas thoda slow ho jao.\nPushkar pahunchkar lake ke ghats, Brahma Temple aur colourful bazaar ko time do. Yahan ka mood Ajmer se kaafi alag feel hota hai.\nWeather ke liye October se February ka window consider kar sakte ho — Rajasthan Tourism bhi Ajmer ke liye yehi period suggest karta hai.\nAjmer mein local mini-bus aur tempo options hain. Pushkar ke liye bus, taxi ya tuk-tuk check karo — timings pehle confirm kar lena.\nEk hi trip mein heritage aur peaceful lake vibes — Ajmer–Pushkar save kar lo. Aise practical guides ke liye follow karo CHALAIN GHOOMNE.",
+  "caption": "Ajmer + Pushkar in one Rajasthan escape 🌄\n\nHeritage, sacred spaces, lakeside pauses and colourful streets — two nearby towns with very different moods. Rajasthan Tourism places Pushkar around 14 km from Ajmer.\n\nBest season note: Rajasthan Tourism recommends October–February for Ajmer. Check current weather, transport timings and site photography rules before you go.\n\nSave this for your next Rajasthan plan.\n\n#ChalainGhoomne #Ajmer #Pushkar #RajasthanTravel #TravelIndia #WeekendGetaway",
+  "cta": "Save this guide and follow @chalain.ghoomne",
+  "source_manifest": [
+    {
+      "source_id": "S1",
+      "url": "https://www.tourism.rajasthan.gov.in/ajmer.html"
+    },
+    {
+      "source_id": "S2",
+      "url": "https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/tourist-destinations/the-ajmer-sharif-dargah.html"
+    },
+    {
+      "source_id": "S3",
+      "url": "https://www.tourism.rajasthan.gov.in/pushkar.html"
+    },
+    {
+      "source_id": "S4",
+      "url": "https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/tourist-destinations/brahma-temple.html"
+    },
+    {
+      "source_id": "S5",
+      "url": "https://www.incredibleindia.gov.in/en/trips/trip-listing/ajmer-serenity-escape"
+    }
+  ],
+  "editorial_notes": [
+    "No first-person travel experience fabricated.",
+    "Every factual scene maps to source IDs.",
+    "The 14 km distance is approximate and attributed to Rajasthan Tourism.",
+    "October–February is Ajmer-specific official guidance; check current weather.",
+    "No current prices, entry fees, opening hours or transport ETAs claimed.",
+    "Religious-site filming must follow posted rules and local guidance.",
+    "Do not label AI-generated footage as authentic documentary footage."
+  ]
+}
