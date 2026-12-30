@@ -4,60 +4,64 @@ import argparse
 import json
 from pathlib import Path
 from agents.editorial import create_reel_draft
+from agents.media_library import download_asset, search_commons
+from agents.production import render_reel, validate_manifest
 from agents.research import build_research_pack
 from engine.manager import StudioManager
 from engine.store import StudioStore
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="CHALAIN GHOOMNE AI Travel Content Studio")
-    parser.add_argument("--db", default="data/studio.db", help="SQLite database path")
-    commands = parser.add_subparsers(dest="command")
-    commands.add_parser("status", help="Show studio queue summary")
-    add = commands.add_parser("add", help="Add a content idea"); add.add_argument("title")
-    listing = commands.add_parser("list", help="List content items"); listing.add_argument("--status")
-    show = commands.add_parser("show", help="Show a content item and its tasks"); show.add_argument("content_id")
-    task = commands.add_parser("task", help="Assign a task to an agent")
-    task.add_argument("content_id"); task.add_argument("agent"); task.add_argument("task_type"); task.add_argument("--key")
-    done = commands.add_parser("complete", help="Mark a task successful"); done.add_argument("task_id"); done.add_argument("--output")
-    failed = commands.add_parser("fail", help="Record task failure and apply retry policy"); failed.add_argument("task_id"); failed.add_argument("error")
-    retry = commands.add_parser("retry", help="Requeue a retryable task"); retry.add_argument("task_id")
-    research = commands.add_parser("research", help="Validate a source-backed research JSON file")
-    research.add_argument("input"); research.add_argument("--output")
-    script = commands.add_parser("script", help="Create a grounded Hinglish Reel draft from a research pack")
-    script.add_argument("input"); script.add_argument("--output"); script.add_argument("--seconds", type=int, default=40)
-    move = commands.add_parser("transition", help="Move content through guarded workflow")
-    move.add_argument("content_id"); move.add_argument("target"); move.add_argument("--approved-version", type=int)
+    parser=argparse.ArgumentParser(description="CHALAIN GHOOMNE AI Travel Content Studio")
+    parser.add_argument("--db",default="data/studio.db",help="SQLite database path")
+    commands=parser.add_subparsers(dest="command")
+    commands.add_parser("status",help="Show studio queue summary")
+    add=commands.add_parser("add",help="Add a content idea"); add.add_argument("title")
+    listing=commands.add_parser("list",help="List content items"); listing.add_argument("--status")
+    show=commands.add_parser("show",help="Show a content item and its tasks"); show.add_argument("content_id")
+    task=commands.add_parser("task",help="Assign a task to an agent"); task.add_argument("content_id"); task.add_argument("agent"); task.add_argument("task_type"); task.add_argument("--key")
+    done=commands.add_parser("complete",help="Mark a task successful"); done.add_argument("task_id"); done.add_argument("--output")
+    failed=commands.add_parser("fail",help="Record a task failure and apply retry policy"); failed.add_argument("task_id"); failed.add_argument("error")
+    retry=commands.add_parser("retry",help="Requeue a retryable task"); retry.add_argument("task_id")
+    research=commands.add_parser("research",help="Validate a source-backed research JSON file"); research.add_argument("input"); research.add_argument("--output")
+    script=commands.add_parser("script",help="Create a grounded Hinglish Reel draft from a research pack"); script.add_argument("input"); script.add_argument("--output"); script.add_argument("--seconds",type=int,default=40)
+    media=commands.add_parser("media-search",help="Find openly licensed candidates on Wikimedia Commons"); media.add_argument("query"); media.add_argument("--type",choices=["image","video"],default="image"); media.add_argument("--limit",type=int,default=12)
+    download=commands.add_parser("media-download",help="Download a selected Commons asset JSON record"); download.add_argument("input"); download.add_argument("output")
+    render=commands.add_parser("render",help="Render and validate a vertical Reel from a production manifest"); render.add_argument("manifest"); render.add_argument("output"); render.add_argument("--tts-voice",default="hi")
+    move=commands.add_parser("transition",help="Move content through guarded workflow"); move.add_argument("content_id"); move.add_argument("target"); move.add_argument("--approved-version",type=int)
     return parser
 
 def main() -> None:
-    args = build_parser().parse_args()
-    if args.command == "research":
-        payload = json.loads(Path(args.input).read_text(encoding="utf-8"))
-        result = build_research_pack(payload)
+    args=build_parser().parse_args()
+    if args.command=="research":
+        result=build_research_pack(json.loads(Path(args.input).read_text(encoding="utf-8")))
         if args.output:
-            Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-            Path(args.output).write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
-    elif args.command == "script":
-        payload = json.loads(Path(args.input).read_text(encoding="utf-8"))
-        result = create_reel_draft(payload, target_seconds=args.seconds)
+            Path(args.output).parent.mkdir(parents=True,exist_ok=True)
+            Path(args.output).write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
+    elif args.command=="script":
+        result=create_reel_draft(json.loads(Path(args.input).read_text(encoding="utf-8")),target_seconds=args.seconds)
         if args.output:
-            Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-            Path(args.output).write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+            Path(args.output).parent.mkdir(parents=True,exist_ok=True)
+            Path(args.output).write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
+    elif args.command=="media-search":
+        result=search_commons(args.query,limit=args.limit,media_type=args.type)
+    elif args.command=="media-download":
+        result={"downloaded_path":str(download_asset(json.loads(Path(args.input).read_text(encoding="utf-8")),args.output))}
+    elif args.command=="render":
+        payload=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+        validate_manifest(payload)
+        result=render_reel(payload,args.output,tts_voice=args.tts_voice)
     else:
-        store, manager = StudioStore(args.db), None
-        manager = StudioManager(store)
-        if args.command in (None, "status"): result = manager.status()
-        elif args.command == "add": result = store.add_content(args.title)
-        elif args.command == "list": result = store.list_content(args.status)
-        elif args.command == "show":
-            result = {"content": store.get_content(args.content_id), "tasks": store.list_tasks(args.content_id), "events": store.events(args.content_id)}
-        elif args.command == "task": result = manager.assign(args.content_id, args.agent, args.task_type, idempotency_key=args.key)
-        elif args.command == "complete": result = manager.complete(args.task_id, args.output)
-        elif args.command == "fail": result = manager.fail(args.task_id, args.error)
-        elif args.command == "retry": result = manager.retry(args.task_id)
-        elif args.command == "transition": result = store.transition_content(args.content_id, args.target, approved_version=args.approved_version)
+        store=StudioStore(args.db); manager=StudioManager(store)
+        if args.command in (None,"status"): result=manager.status()
+        elif args.command=="add": result=store.add_content(args.title)
+        elif args.command=="list": result=store.list_content(args.status)
+        elif args.command=="show": result={"content":store.get_content(args.content_id),"tasks":store.list_tasks(args.content_id),"events":store.events(args.content_id)}
+        elif args.command=="task": result=manager.assign(args.content_id,args.agent,args.task_type,idempotency_key=args.key)
+        elif args.command=="complete": result=manager.complete(args.task_id,args.output)
+        elif args.command=="fail": result=manager.fail(args.task_id,args.error)
+        elif args.command=="retry": result=manager.retry(args.task_id)
+        elif args.command=="transition": result=store.transition_content(args.content_id,args.target,approved_version=args.approved_version)
         else: raise SystemExit("Unknown command")
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    print(json.dumps(result,indent=2,ensure_ascii=False))
 
-if __name__ == "__main__":
-    main()
+if __name__=="__main__": main()
