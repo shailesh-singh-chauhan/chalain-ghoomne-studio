@@ -3,7 +3,7 @@ from __future__ import annotations
 import json, shutil, subprocess
 from pathlib import Path
 from typing import Any
-from agents.tts import synthesize_espeak
+from agents.tts import synthesize_speech
 ALLOWED_RIGHTS={"creator_owned","cc0","cc_by","cc_by_sa","public_domain"}
 class ProductionError(RuntimeError): pass
 def _run(command: list[str]) -> subprocess.CompletedProcess[str]:
@@ -30,7 +30,7 @@ def validate_manifest(manifest: dict[str,Any])->None:
         if rights!="creator_owned" and not scene.get("source_url"): raise ProductionError(f"Scene {index} needs source_url for licensed media")
         if rights in {"cc_by","cc_by_sa"} and not scene.get("creator"): raise ProductionError(f"Scene {index} needs creator attribution")
         if not scene.get("voiceover") and not scene.get("audio_path"): raise ProductionError(f"Scene {index} needs voiceover text or recorded audio_path")
-def render_reel(manifest: dict[str,Any],output_path: str|Path,*,tts_voice: str="hi")->dict[str,Any]:
+def render_reel(manifest: dict[str,Any],output_path: str|Path,*,tts_voice: str="hi",tts_provider: str|None=None,google_tts_voice: str="hi-IN-Neural2-B")->dict[str,Any]:
     validate_manifest(manifest)
     for binary in ("ffmpeg","ffprobe"):
         if not shutil.which(binary): raise ProductionError(f"Required system dependency not found: {binary}")
@@ -41,7 +41,7 @@ def render_reel(manifest: dict[str,Any],output_path: str|Path,*,tts_voice: str="
         for index,scene in enumerate(manifest["scenes"],1):
             asset=Path(scene["asset_path"]).resolve()
             audio=Path(scene["audio_path"]).resolve() if scene.get("audio_path") else work/f"voice_{index:02}.wav"
-            if not scene.get("audio_path"): synthesize_espeak(scene["voiceover"],audio,voice=tts_voice)
+            if not scene.get("audio_path"): synthesize_speech(scene.get("tts_text") or scene["voiceover"],audio,provider=tts_provider,voice=tts_voice,google_voice=google_tts_voice)
             if not audio.is_file(): raise ProductionError(f"Scene {index} audio file missing: {audio}")
             audio_info=_probe(audio); audio_stream=next((s for s in audio_info.get("streams",[]) if s.get("codec_type")=="audio"),None)
             if not audio_stream: raise ProductionError(f"Scene {index} audio_path has no audio stream")
