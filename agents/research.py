@@ -1,7 +1,4 @@
-"""Research-pack builder with claim-to-source traceability.
-
-V1 validates supplied research; it does not invent facts or scrape the web.
-"""
+"""Research-pack builder with claim-to-source traceability."""
 from __future__ import annotations
 from dataclasses import asdict, dataclass
 from datetime import date
@@ -33,6 +30,8 @@ def _valid_http_url(value: str) -> bool:
     return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
 
 def build_research_pack(payload: dict[str, Any]) -> dict[str, Any]:
+    if payload.get("example_only"):
+        raise ResearchValidationError("Example-only template cannot enter the production pipeline")
     required = ("topic", "destination", "angle", "sources", "claims")
     missing = [key for key in required if not payload.get(key)]
     if missing:
@@ -60,6 +59,8 @@ def build_research_pack(payload: dict[str, Any]) -> dict[str, Any]:
         unknown = sorted(set(ids) - seen)
         if unknown:
             raise ResearchValidationError(f"Claim references unknown sources: {', '.join(unknown)}")
+        if any(marker in str(raw["text"]).lower() for marker in ("replace this", "add verified", "placeholder")):
+            raise ResearchValidationError("Placeholder claim text cannot enter the production pipeline")
         confidence = str(raw.get("confidence", "medium")).lower()
         if confidence not in {"high", "medium", "low"}:
             raise ResearchValidationError("Claim confidence must be high, medium or low")
