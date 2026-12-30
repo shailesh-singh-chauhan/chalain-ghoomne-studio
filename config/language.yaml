@@ -1,0 +1,9 @@
+language:
+  primary: hi-IN-Hinglish
+  voice: "Friendly, well-travelled friend; practical, warm, conversational."
+  rules:
+    - Use natural spoken Hindi with familiar English travel terms.
+    - Never translate English copy word-for-word into formal Hindi.
+    - Avoid fabricated first-person travel experiences.
+    - Keep claims traceable to research sources.
+    - Read scripts aloud during editorial QA; rewrite unnatural phrases.
