@@ -42,3 +42,23 @@ The new download proves the files were retrieved and signature-checked; it does 
 ## Production readiness
 
 The image library now has five visually usable candidates, but it is not yet a complete video package. Local transport footage, a voice track and suitable music remain unsourced. No video has been rendered, no final QA has passed, and no content has been approved or published.
+
+
+## Ajmer transport candidate — 30 December 2026
+
+The third media-fetch workflow (run 52716600991; artifact 18226518447) completed successfully. All nine image files were downloaded and passed file-signature checks; zero download errors.
+
+| Asset | Subject | Review | Decision |
+|---|---|---|---|
+| A9 | Ajmer shared passenger tempo/taxi | Historical street scene dated 2005. A vehicle registration plate and people are visible. | Restricted historical context only. Avoid zooming/cropping into identifiable people or the plate. Do not imply current service, fares or vehicle availability. Prefer newly recorded local footage. |
+
+The image is not suitable as a contemporary transport recommendation visual. It may be omitted entirely from the Reel. A successful download is not editorial approval.
+
+## Updated visual decisions
+
+- Accepted: A2, A4, A5, A6.
+- Accepted with age caveat: A7 (2007 market atmosphere).
+- Restricted/excluded: A1 (bathing at ghats), A8 (pilgrims in foreground), A9 (2005 transport scene with people and plate).
+- Rejected for this pilot: A3 (close interior view of worshippers).
+
+Nine files downloaded; visual review completed. No transport clip has yet been approved as contemporary Ajmer footage. Rendering and final QA remain pending.
