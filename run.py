@@ -1,16 +1,16 @@
 """Command-line entry point for the CHALAIN GHOOMNE studio manager."""
 from __future__ import annotations
-import argparse
-import json
+import argparse, json
 from pathlib import Path
 from agents.editorial import create_reel_draft
 from agents.media_library import download_asset, search_commons
 from agents.production import render_reel, validate_manifest
+from agents.quality import quality_gate
 from agents.research import build_research_pack
 from engine.manager import StudioManager
 from engine.store import StudioStore
 
-def build_parser() -> argparse.ArgumentParser:
+def build_parser()->argparse.ArgumentParser:
     parser=argparse.ArgumentParser(description="CHALAIN GHOOMNE AI Travel Content Studio")
     parser.add_argument("--db",default="data/studio.db",help="SQLite database path")
     commands=parser.add_subparsers(dest="command")
@@ -26,30 +26,31 @@ def build_parser() -> argparse.ArgumentParser:
     script=commands.add_parser("script",help="Create a grounded Hinglish Reel draft from a research pack"); script.add_argument("input"); script.add_argument("--output"); script.add_argument("--seconds",type=int,default=40)
     media=commands.add_parser("media-search",help="Find openly licensed candidates on Wikimedia Commons"); media.add_argument("query"); media.add_argument("--type",choices=["image","video"],default="image"); media.add_argument("--limit",type=int,default=12)
     download=commands.add_parser("media-download",help="Download a selected Commons asset JSON record"); download.add_argument("input"); download.add_argument("output")
-    render=commands.add_parser("render",help="Render and validate a vertical Reel from a production manifest"); render.add_argument("manifest"); render.add_argument("output"); render.add_argument("--tts-voice",default="hi")
+    render=commands.add_parser("render",help="Render and validate a vertical Reel from a production manifest"); render.add_argument("manifest"); render.add_argument("output"); render.add_argument("--tts-voice",default="hi"); render.add_argument("--report")
+    qa=commands.add_parser("qa",help="Run independent editorial and render quality gates"); qa.add_argument("research"); qa.add_argument("draft"); qa.add_argument("render_report")
     move=commands.add_parser("transition",help="Move content through guarded workflow"); move.add_argument("content_id"); move.add_argument("target"); move.add_argument("--approved-version",type=int)
     return parser
 
-def main() -> None:
+def main()->None:
     args=build_parser().parse_args()
     if args.command=="research":
         result=build_research_pack(json.loads(Path(args.input).read_text(encoding="utf-8")))
         if args.output:
-            Path(args.output).parent.mkdir(parents=True,exist_ok=True)
-            Path(args.output).write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
+            Path(args.output).parent.mkdir(parents=True,exist_ok=True); Path(args.output).write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
     elif args.command=="script":
         result=create_reel_draft(json.loads(Path(args.input).read_text(encoding="utf-8")),target_seconds=args.seconds)
         if args.output:
-            Path(args.output).parent.mkdir(parents=True,exist_ok=True)
-            Path(args.output).write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
-    elif args.command=="media-search":
-        result=search_commons(args.query,limit=args.limit,media_type=args.type)
-    elif args.command=="media-download":
-        result={"downloaded_path":str(download_asset(json.loads(Path(args.input).read_text(encoding="utf-8")),args.output))}
+            Path(args.output).parent.mkdir(parents=True,exist_ok=True); Path(args.output).write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
+    elif args.command=="media-search": result=search_commons(args.query,limit=args.limit,media_type=args.type)
+    elif args.command=="media-download": result={"downloaded_path":str(download_asset(json.loads(Path(args.input).read_text(encoding="utf-8")),args.output))}
     elif args.command=="render":
-        payload=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-        validate_manifest(payload)
-        result=render_reel(payload,args.output,tts_voice=args.tts_voice)
+        result=render_reel(json.loads(Path(args.manifest).read_text(encoding="utf-8")),args.output,tts_voice=args.tts_voice)
+        if args.report:
+            Path(args.report).parent.mkdir(parents=True,exist_ok=True); Path(args.report).write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
+    elif args.command=="qa":
+        result=quality_gate(json.loads(Path(args.research).read_text(encoding="utf-8")),json.loads(Path(args.draft).read_text(encoding="utf-8")),json.loads(Path(args.render_report).read_text(encoding="utf-8")))
+        if not result["passed"]:
+            print(json.dumps(result,indent=2,ensure_ascii=False)); raise SystemExit(2)
     else:
         store=StudioStore(args.db); manager=StudioManager(store)
         if args.command in (None,"status"): result=manager.status()
@@ -63,5 +64,4 @@ def main() -> None:
         elif args.command=="transition": result=store.transition_content(args.content_id,args.target,approved_version=args.approved_version)
         else: raise SystemExit("Unknown command")
     print(json.dumps(result,indent=2,ensure_ascii=False))
-
 if __name__=="__main__": main()
