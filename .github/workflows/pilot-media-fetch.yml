@@ -35,7 +35,7 @@ jobs:
           python-version: "3.12"
       - name: Validate pilot input
         env:
-          PILOT: ${{ inputs.pilot }}
+          PILOT: ${{ github.event.inputs.pilot || 'ajmer-pushkar-01' }}
         run: |
           case "$PILOT" in
             ""|.*|*..*|*/*|*\\*) echo "Invalid pilot folder name"; exit 1 ;;
@@ -51,7 +51,7 @@ jobs:
       - name: Upload media and rights manifest
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.pilot }}-licensed-media-candidates
-          path: media-output/${{ inputs.pilot }}/
+          name: ${{ github.event.inputs.pilot || 'ajmer-pushkar-01' }}-licensed-media-candidates
+          path: media-output/${{ github.event.inputs.pilot || 'ajmer-pushkar-01' }}/
           if-no-files-found: error
           retention-days: 14
