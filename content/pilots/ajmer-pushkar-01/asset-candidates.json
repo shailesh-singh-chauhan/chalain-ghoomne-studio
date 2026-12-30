@@ -134,8 +134,9 @@
       "scenes": [
         6
       ],
-      "status": "rights_page_checked_download_pending",
-      "editorial_note": "Photograph dates to 2005. Treat only as historical/illustrative transport context, not as evidence of current vehicle models, availability or fares."
+      "status": "downloaded_visual_review_restricted_historical",
+      "editorial_note": "Photograph dates to 2005. Treat only as historical/illustrative transport context, not as evidence of current vehicle models, availability or fares.",
+      "visual_review": "Shows an old shared passenger tempo/taxi in Ajmer with people visible and a vehicle registration plate. The photograph is dated 2005. Keep only as historical transport context if needed; avoid cropping/zooming into identifiable people or the plate, and do not imply this is a current service or vehicle. Prefer newly recorded local footage for the final Reel."
     }
   ],
   "not_yet_sourced": [
@@ -150,14 +151,14 @@
     "path": ".github/workflows/pilot-media-fetch.yml",
     "mode": "automatic_on_candidate_manifest_change_or_manual",
     "last_attempt": "2026-12-30",
-    "last_attempt_result": "success; 8/8 files downloaded; visual review completed"
+    "last_attempt_result": "success; 9/9 files downloaded; visual review completed"
   },
   "download_result": {
-    "run_id": 52715675625,
-    "artifact_id": 18226810179,
-    "downloaded": "8/8",
+    "run_id": 52716600991,
+    "artifact_id": 18226518447,
+    "downloaded": "9/9",
     "errors": 0,
-    "visual_review": "4 accepted (A2, A4, A5, A6), 1 accepted with age caveat (A7), 2 restricted/excluded (A1, A8), 1 rejected for this pilot (A3)",
+    "visual_review": "4 accepted (A2,A4,A5,A6), 1 accepted with age caveat (A7), 3 restricted (A1,A8,A9), 1 rejected for this pilot (A3)",
     "reviewed_on": "2026-12-30"
   },
   "next_media_needed": [
