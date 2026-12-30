@@ -1,0 +1,112 @@
+{
+  "topic": "Ajmer and Pushkar: a practical short Rajasthan escape",
+  "destination": "Ajmer–Pushkar, Rajasthan",
+  "angle": "Two nearby towns, very different moods: heritage, faith, lakeside time and a relaxed Pushkar stop.",
+  "audience_note": "Indian travellers planning a short culture-rich Rajasthan break; Hindi/Hinglish viewers.",
+  "travel_practicalities": {
+    "distance_note": "Rajasthan Tourism describes Pushkar as about 14 km from Ajmer; approximate town-to-town reference, not a guaranteed road distance or ETA.",
+    "best_season_note": "Rajasthan Tourism recommends October to February for Ajmer; check local weather.",
+    "transport_note": "Rajasthan Tourism lists local mini-buses and tempos within Ajmer and buses, taxis and tuk-tuks for Pushkar; verify current service and timings.",
+    "budget_note": "No budget estimate: current transport, entry and accommodation prices not verified."
+  },
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Ajmer tourism: destination overview and attractions",
+      "publisher": "Rajasthan Tourism",
+      "url": "https://www.tourism.rajasthan.gov.in/ajmer.html",
+      "accessed_on": "2026-12-30",
+      "license_note": "Facts only; media reuse requires separate asset licensing."
+    },
+    {
+      "source_id": "S2",
+      "title": "Ajmer Sharif Dargah",
+      "publisher": "Rajasthan Tourism",
+      "url": "https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/tourist-destinations/the-ajmer-sharif-dargah.html",
+      "accessed_on": "2026-12-30",
+      "license_note": "Facts only; media reuse requires separate asset licensing."
+    },
+    {
+      "source_id": "S3",
+      "title": "Pushkar tourism: attractions and destination overview",
+      "publisher": "Rajasthan Tourism",
+      "url": "https://www.tourism.rajasthan.gov.in/pushkar.html",
+      "accessed_on": "2026-12-30",
+      "license_note": "Facts only; media reuse requires separate asset licensing."
+    },
+    {
+      "source_id": "S4",
+      "title": "Brahma Mandir, Pushkar",
+      "publisher": "Rajasthan Tourism",
+      "url": "https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/tourist-destinations/brahma-temple.html",
+      "accessed_on": "2026-12-30",
+      "license_note": "Facts only; media reuse requires separate asset licensing."
+    },
+    {
+      "source_id": "S5",
+      "title": "Ajmer serenity escape: official two-day itinerary",
+      "publisher": "Incredible India, Ministry of Tourism",
+      "url": "https://www.incredibleindia.gov.in/en/trips/trip-listing/ajmer-serenity-escape",
+      "accessed_on": "2026-12-30",
+      "license_note": "Facts only; media reuse requires separate asset licensing."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "text": "Ajmer and Pushkar make a natural paired visit: Rajasthan Tourism places Pushkar about 14 km from Ajmer.",
+      "source_ids": [
+        "S1"
+      ],
+      "confidence": "high",
+      "use_in_script": true
+    },
+    {
+      "claim_id": "C2",
+      "text": "Ajmer's key heritage stops include Ajmer Sharif Dargah and Adhai Din Ka Jhonpra, while Ana Sagar Lake offers a lakeside pause.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S5"
+      ],
+      "confidence": "high",
+      "use_in_script": true
+    },
+    {
+      "claim_id": "C3",
+      "text": "Pushkar's main visitor highlights include Pushkar Lake, its ghats, the Brahma Temple and local markets.",
+      "source_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "confidence": "high",
+      "use_in_script": true
+    },
+    {
+      "claim_id": "C4",
+      "text": "Rajasthan Tourism recommends October to February as a pleasant period to visit Ajmer.",
+      "source_ids": [
+        "S1"
+      ],
+      "confidence": "high",
+      "use_in_script": true
+    },
+    {
+      "claim_id": "C5",
+      "text": "Rajasthan Tourism lists local mini-buses and tempos within Ajmer, and buses, taxis or tuk-tuks as options for reaching Pushkar.",
+      "source_ids": [
+        "S2",
+        "S3"
+      ],
+      "confidence": "medium",
+      "use_in_script": true
+    }
+  ],
+  "limitations": [
+    "No live fares, opening hours, entry fees, event dates or current road conditions verified.",
+    "Distance is approximate and varies by exact start and end point.",
+    "Research source URLs do not grant rights to reuse photographs or video.",
+    "Follow site photography rules; avoid intrusive filming of worshippers."
+  ]
+}
