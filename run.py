@@ -9,6 +9,7 @@ from agents.production import render_reel, validate_manifest
 from agents.quality import quality_gate
 from agents.research import build_research_pack
 from engine.manager import StudioManager
+from engine.pipeline import run_pipeline
 from engine.store import StudioStore
 
 def build_parser()->argparse.ArgumentParser:
@@ -35,6 +36,7 @@ def build_parser()->argparse.ArgumentParser:
     export=commands.add_parser("schedule-export",help="Export a manually approved platform upload package"); export.add_argument("content_id"); export.add_argument("draft"); export.add_argument("render_report"); export.add_argument("output")
     scheduled=commands.add_parser("mark-scheduled",help="Record that approved content was manually scheduled"); scheduled.add_argument("content_id")
     move=commands.add_parser("transition",help="Move content through guarded workflow"); move.add_argument("content_id"); move.add_argument("target"); move.add_argument("--approved-version",type=int)
+    pipeline=commands.add_parser("pipeline",help="Run the guarded end-to-end content pipeline"); pipeline.add_argument("research_input"); pipeline.add_argument("--manifest"); pipeline.add_argument("--output-dir",default="output"); pipeline.add_argument("--seconds",type=int,default=40); pipeline.add_argument("--tts-voice",default="hi")
     return parser
 
 def main()->None:
@@ -74,7 +76,8 @@ def main()->None:
         elif args.command=="complete": result=manager.complete(args.task_id,args.output)
         elif args.command=="fail": result=manager.fail(args.task_id,args.error)
         elif args.command=="retry": result=manager.retry(args.task_id)
-        elif args.command=="transition": result=store.transition_content(args.content_id,args.target,approved_version=args.approved_version)
+        elif args.command=="pipeline": result=run_pipeline(store,json.loads(Path(args.research_input).read_text(encoding="utf-8")),production_manifest_path=args.manifest,output_dir=args.output_dir,target_seconds=args.seconds,tts_voice=args.tts_voice)
+    elif args.command=="transition": result=store.transition_content(args.content_id,args.target,approved_version=args.approved_version)
         else: raise SystemExit("Unknown command")
     print(json.dumps(result,indent=2,ensure_ascii=False))
 if __name__=="__main__": main()
