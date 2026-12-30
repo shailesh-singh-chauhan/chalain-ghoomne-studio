@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.db
+content/assets/*
+content/voiceovers/*
+content/subtitles/*
+content/renders/*
+content/metadata/generated/*
