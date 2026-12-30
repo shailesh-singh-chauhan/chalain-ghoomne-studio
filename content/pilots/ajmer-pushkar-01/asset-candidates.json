@@ -69,5 +69,12 @@
     "voice track",
     "music"
   ],
-  "download_blocker": "Current working runtime cannot resolve external hosts; image binaries could not be fetched. Original URLs and rights records are retained for a network-enabled runner."
+  "download_blocker": "Current working runtime cannot resolve external hosts; image binaries could not be fetched. Original URLs and rights records are retained for a network-enabled runner.",
+  "workflow": {
+    "name": "Pilot media fetch",
+    "path": ".github/workflows/pilot-media-fetch.yml",
+    "mode": "automatic_on_candidate_manifest_change_or_manual",
+    "last_attempt": "2026-12-30",
+    "last_attempt_result": "input_default_bug_fixed; rerun pending"
+  }
 }
