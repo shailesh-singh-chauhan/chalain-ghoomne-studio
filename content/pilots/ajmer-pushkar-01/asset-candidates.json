@@ -122,13 +122,27 @@
       "status": "downloaded_visual_review_restricted",
       "ethical_note": "Exterior establishing image with pilgrims in foreground. Use respectfully, avoid zooming into identifiable visitors or portraying worshippers as spectacle.",
       "visual_review": "Night-time dome/approach with a dense foreground of pilgrims. Do not use as generic b-roll or zoom into visitors; exclude from this pilot unless a respectful, contextually justified exterior use is approved."
+    },
+    {
+      "asset_id": "A9",
+      "subject": "Ajmer local taxi / tempo transport",
+      "creator": "Proa 500",
+      "file_page": "https://commons.wikimedia.org/wiki/File:AJMER_INDIA_2005_4.JPG",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/AJMER_INDIA_2005_4.JPG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "scenes": [
+        6
+      ],
+      "status": "rights_page_checked_download_pending",
+      "editorial_note": "Photograph dates to 2005. Treat only as historical/illustrative transport context, not as evidence of current vehicle models, availability or fares."
     }
   ],
   "not_yet_sourced": [
-    "local transport footage",
     "voice track",
     "music",
-    "additional diverse Pushkar and Ajmer b-roll"
+    "additional diverse Pushkar and Ajmer b-roll",
+    "current local transport footage"
   ],
   "download_blocker": null,
   "workflow": {
@@ -147,19 +161,20 @@
     "reviewed_on": "2026-12-30"
   },
   "next_media_needed": [
-    "local transport scene",
     "voice track",
     "music",
-    "additional original or openly licensed moving footage"
+    "additional original or openly licensed moving footage",
+    "current local transport footage"
   ],
   "media_candidate_update": {
     "added": [
       "A5",
       "A6",
       "A7",
-      "A8"
+      "A8",
+      "A9"
     ],
     "rights_pages_checked_on": "2026-12-30",
-    "download_trigger": "completed successfully; artifact 18226810179"
+    "download_trigger": "manifest commit will trigger pilot-media-fetch workflow"
   }
 }
