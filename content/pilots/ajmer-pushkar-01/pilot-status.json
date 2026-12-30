@@ -1,0 +1,21 @@
+{
+  "pilot": "Ajmer–Pushkar short escape",
+  "content_id": "20ebd456-6f9d-4e39-b535-c00223232ef2",
+  "stage": "SCRIPTED",
+  "pipeline_status": "WAITING_FOR_PRODUCTION_MANIFEST",
+  "research_sources": 5,
+  "verified_claims": 5,
+  "editorial_scenes": 7,
+  "script_duration_seconds": 37,
+  "rights_reviewed_visual_candidates": 4,
+  "visuals_downloaded": 0,
+  "rendered": false,
+  "qa_passed": false,
+  "founder_approval": "not_requested",
+  "publishing_enabled": false,
+  "blockers": [
+    "External image downloads unavailable in current runtime.",
+    "Need visual coverage for Adhai Din Ka Jhonpra, Brahma Temple, bazaar and local transport.",
+    "Need creator-recorded voice or approved voice option and licensed/original music."
+  ]
+}
