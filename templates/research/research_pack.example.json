@@ -1,10 +1,28 @@
 {
+  "example_only": true,
   "topic": "A practical weekend guide",
   "destination": "Destination name",
   "angle": "What to know before planning the trip",
   "audience_note": "Indian travellers planning a short break",
-  "travel_practicalities": {"best_for":"Add only when verified","transport":"Add verified route options","budget":"Add verified current range with date and source"},
-  "sources": [{"source_id":"S1","title":"Official destination information","publisher":"Official tourism authority","url":"https://example.org/replace-with-real-source","accessed_on":"2026-12-30","license_note":"Text reference only; check media reuse separately"}],
-  "claims": [{"claim_id":"C1","text":"Replace this with a factual statement supported by S1.","source_ids":["S1"],"confidence":"medium","use_in_script":true}],
+  "travel_practicalities": {
+    "best_for": "Add only when verified",
+    "transport": "Add verified route options",
+    "budget": "Add verified current range with date and source"
+  },
+  "sources": [{
+    "source_id": "S1",
+    "title": "Official destination information",
+    "publisher": "Official tourism authority",
+    "url": "https://example.org/replace-with-real-source",
+    "accessed_on": "2026-12-30",
+    "license_note": "Text reference only; check media reuse separately"
+  }],
+  "claims": [{
+    "claim_id": "C1",
+    "text": "Replace this with a factual statement supported by S1.",
+    "source_ids": ["S1"],
+    "confidence": "medium",
+    "use_in_script": true
+  }],
   "limitations": ["Replace example content before using this pack"]
 }
