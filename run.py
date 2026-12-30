@@ -1,12 +1,41 @@
-from engine.state_machine import ContentStatus
+"""Command-line entry point for the CHALAIN GHOOMNE studio manager."""
+import argparse
+import json
+from engine.manager import StudioManager
+from engine.store import StudioStore
 
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="CHALAIN GHOOMNE AI Travel Content Studio")
+    parser.add_argument("--db", default="data/studio.db", help="SQLite database path")
+    commands = parser.add_subparsers(dest="command")
+    commands.add_parser("status", help="Show studio queue summary")
+    add = commands.add_parser("add", help="Add a content idea"); add.add_argument("title")
+    listing = commands.add_parser("list", help="List content items"); listing.add_argument("--status")
+    show = commands.add_parser("show", help="Show a content item and its tasks"); show.add_argument("content_id")
+    task = commands.add_parser("task", help="Assign a task to an agent")
+    task.add_argument("content_id"); task.add_argument("agent"); task.add_argument("task_type"); task.add_argument("--key")
+    done = commands.add_parser("complete", help="Mark a task successful"); done.add_argument("task_id"); done.add_argument("--output")
+    failed = commands.add_parser("fail", help="Record task failure and apply retry policy"); failed.add_argument("task_id"); failed.add_argument("error")
+    retry = commands.add_parser("retry", help="Requeue a retryable task"); retry.add_argument("task_id")
+    move = commands.add_parser("transition", help="Move content through guarded workflow")
+    move.add_argument("content_id"); move.add_argument("target"); move.add_argument("--approved-version", type=int)
+    return parser
 
 def main() -> None:
-    print("CHALAIN GHOOMNE Studio — foundation scaffold")
-    print("Workflow states:")
-    for status in ContentStatus:
-        print(f"- {status.value}")
+    args = build_parser().parse_args()
+    store, manager = StudioStore(args.db), None
+    manager = StudioManager(store)
+    if args.command in (None, "status"): result = manager.status()
+    elif args.command == "add": result = store.add_content(args.title)
+    elif args.command == "list": result = store.list_content(args.status)
+    elif args.command == "show":
+        result = {"content": store.get_content(args.content_id), "tasks": store.list_tasks(args.content_id), "events": store.events(args.content_id)}
+    elif args.command == "task": result = manager.assign(args.content_id, args.agent, args.task_type, idempotency_key=args.key)
+    elif args.command == "complete": result = manager.complete(args.task_id, args.output)
+    elif args.command == "fail": result = manager.fail(args.task_id, args.error)
+    elif args.command == "retry": result = manager.retry(args.task_id)
+    elif args.command == "transition": result = store.transition_content(args.content_id, args.target, approved_version=args.approved_version)
+    else: raise SystemExit("Unknown command")
+    print(json.dumps(result, indent=2, ensure_ascii=False))
 
-
-if __name__ == "__main__":
-    main()
+if __name__ == "__main__": main()
