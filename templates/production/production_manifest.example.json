@@ -1,0 +1,11 @@
+{
+  "title": "Replace with the approved Reel title",
+  "scenes": [
+    {"asset_path":"media/scene-01.jpg","rights_basis":"creator_owned","duration_seconds":5,
+     "voiceover":"Yahan apni recorded ya approved voiceover line daalein.","on_screen_text":"A strong opening line"},
+    {"asset_path":"media/scene-02.jpg","rights_basis":"cc_by","creator":"Original creator name",
+     "source_url":"https://commons.wikimedia.org/wiki/File:Replace_with_actual_file","license":"CC BY 4.0",
+     "license_url":"https://creativecommons.org/licenses/by/4.0/","duration_seconds":6,
+     "voiceover":"Add a source-backed travel fact here.","on_screen_text":"The verified travel fact"}
+  ]
+}
